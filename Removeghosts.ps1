@@ -377,7 +377,9 @@ Add-Type -TypeDefinition $setupapi
         return $removeArray | out-null
     }
 
+# Get list of stopped services that have startup type automatic
 
 Get-WmiObject Win32_Service |
     Where-Object { ($_.StartMode -eq 'Auto' -or $_.StartMode -eq 'Automatic') -and $_.State -ne 'Running' } |
     Select-Object Name, DisplayName, State, StartMode
+
